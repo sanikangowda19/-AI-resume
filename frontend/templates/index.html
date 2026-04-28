@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ResumePro — Intelligent Hiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body class="home-body">
+
+<!-- Animated background -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">⬡</span>
+    <span class="brand-name">ResumePro</span>
+  </div>
+  <div class="nav-links">
+    <a href="/" class="nav-link active">Home</a>
+    <a href="/upload-page" class="nav-link">Upload</a>
+    <a href="/admin" class="nav-link">Admin</a>
+  </div>
+</nav>
+
+<main class="hero">
+  <div class="hero-content">
+    <div class="hero-badge animate-in" style="--delay:0.1s">
+      <span class="badge-dot"></span> AI-Powered Screening
+    </div>
+    <h1 class="hero-title animate-in" style="--delay:0.2s">
+      Hire the <em>Right People</em><br/>Faster Than Ever
+    </h1>
+    <p class="hero-subtitle animate-in" style="--delay:0.3s">
+      ResumePro intelligently analyzes resumes, extracts skills, and scores candidates 
+      against your job requirements — so you focus on the best.
+    </p>
+    <div class="hero-cta animate-in" style="--delay:0.4s">
+      <a href="/upload-page" class="btn-primary">
+        <span>Upload Your Resume</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="/admin" class="btn-ghost">Admin Dashboard</a>
+    </div>
+  </div>
+
+  <div class="hero-visual animate-in" style="--delay:0.5s">
+    <div class="resume-card">
+      <div class="rc-header">
+        <div class="rc-avatar">JS</div>
+        <div>
+          <div class="rc-name">Jane Smith</div>
+          <div class="rc-role">Full Stack Developer</div>
+        </div>
+        <div class="rc-badge shortlisted">✓ Shortlisted</div>
+      </div>
+      <div class="rc-score-wrap">
+        <div class="rc-score-label">Match Score</div>
+        <div class="rc-score-bar-bg">
+          <div class="rc-score-bar" style="width:87%"></div>
+        </div>
+        <div class="rc-score-pct">87%</div>
+      </div>
+      <div class="rc-skills">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">AWS</span>
+      </div>
+    </div>
+    <div class="resume-card card-2">
+      <div class="rc-header">
+        <div class="rc-avatar" style="background:#e8d5b0;color:#8b6914">MK</div>
+        <div>
+          <div class="rc-name">Mark Kumar</div>
+          <div class="rc-role">Backend Engineer</div>
+        </div>
+        <div class="rc-badge rejected">✗ Rejected</div>
+      </div>
+      <div class="rc-score-wrap">
+        <div class="rc-score-label">Match Score</div>
+        <div class="rc-score-bar-bg">
+          <div class="rc-score-bar" style="width:34%;background:#e57373"></div>
+        </div>
+        <div class="rc-score-pct">34%</div>
+      </div>
+      <div class="rc-skills">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Spring</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Features Section -->
+<section class="features">
+  <div class="features-grid">
+    <div class="feature-card animate-in" style="--delay:0.1s">
+      <div class="feature-icon">📄</div>
+      <h3>Smart Parsing</h3>
+      <p>Extracts name, email, phone and skills from PDF & DOCX resumes automatically.</p>
+    </div>
+    <div class="feature-card animate-in" style="--delay:0.2s">
+      <div class="feature-icon">🎯</div>
+      <h3>Keyword Scoring</h3>
+      <p>Matches candidate skills against job requirements and assigns a percentage score.</p>
+    </div>
+    <div class="feature-card animate-in" style="--delay:0.3s">
+      <div class="feature-icon">⚡</div>
+      <h3>Instant Shortlisting</h3>
+      <p>Automatically shortlists top candidates. Admins can override with one click.</p>
+    </div>
+    <div class="feature-card animate-in" style="--delay:0.4s">
+      <div class="feature-icon">🔍</div>
+      <h3>Search & Filter</h3>
+      <p>Find candidates by name, skill, or status across your entire applicant pool.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2024 ResumePro · Built for smarter hiring</p>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

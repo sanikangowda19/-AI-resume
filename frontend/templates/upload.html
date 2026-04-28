@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Upload Resume — ResumePro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body class="upload-body">
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:8px;color:inherit">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">ResumePro</span>
+    </a>
+  </div>
+  <div class="nav-links">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/upload-page" class="nav-link active">Upload</a>
+    <a href="/admin" class="nav-link">Admin</a>
+  </div>
+</nav>
+
+<main class="upload-main">
+  <div class="upload-container animate-in" style="--delay:0.1s">
+    <div class="upload-header">
+      <h1>Submit Your Resume</h1>
+      <p>Upload your resume and our AI will analyze your skills instantly</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="steps">
+      <div class="step active" id="step-indicator-1">
+        <div class="step-num">1</div><span>Your Info</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step-indicator-2">
+        <div class="step-num">2</div><span>Upload File</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step-indicator-3">
+        <div class="step-num">3</div><span>Result</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Personal Info -->
+    <div class="form-step" id="form-step-1">
+      <div class="form-group">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" id="inp-name" placeholder="Jane Smith" class="form-input"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" id="inp-email" placeholder="jane@example.com" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" id="inp-phone" placeholder="+1 555 000 0000" class="form-input"/>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="goToStep2()">
+        Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- Step 2: File Upload -->
+    <div class="form-step hidden" id="form-step-2">
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept=".pdf,.docx,.doc" style="display:none"/>
+        <div class="dropzone-icon">📁</div>
+        <div class="dropzone-text">Drag & drop your resume here</div>
+        <div class="dropzone-sub">PDF or DOCX · Max 10MB</div>
+        <button class="btn-outline" onclick="document.getElementById('file-input').click()">
+          Browse Files
+        </button>
+      </div>
+      <div class="file-preview hidden" id="file-preview">
+        <div class="file-icon">📄</div>
+        <div class="file-info">
+          <div class="file-name" id="file-name-display"></div>
+          <div class="file-size" id="file-size-display"></div>
+        </div>
+        <button class="file-remove" onclick="removeFile()">✕</button>
+      </div>
+      <div class="step-btns">
+        <button class="btn-ghost" onclick="goToStep1()">← Back</button>
+        <button class="btn-primary" id="submit-btn" onclick="submitResume()">
+          <span id="submit-text">Analyze & Submit</span>
+          <div class="spinner hidden" id="spinner"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Result -->
+    <div class="form-step hidden" id="form-step-3">
+      <div class="result-card" id="result-card">
+        <div class="result-icon" id="result-icon">✓</div>
+        <h2 id="result-title">Resume Submitted!</h2>
+        <p id="result-message">Your resume has been analyzed.</p>
+
+        <div class="result-stats" id="result-stats">
+          <div class="stat-block">
+            <div class="stat-label">Match Score</div>
+            <div class="stat-value" id="res-score">—</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">Status</div>
+            <div class="stat-value" id="res-status">—</div>
+          </div>
+        </div>
+
+        <div class="result-skills" id="result-skills-wrap">
+          <div class="stat-label">Detected Skills</div>
+          <div class="skills-list" id="res-skills"></div>
+        </div>
+
+        <div class="result-actions">
+          <a href="/upload-page" class="btn-primary">Submit Another</a>
+          <a href="/" class="btn-ghost">Go Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/static/js/upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Dashboard — ResumePro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body class="admin-body">
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-box animate-in" style="--delay:0.1s">
+    <div class="modal-logo">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">ResumePro</span>
+    </div>
+    <h2>Admin Login</h2>
+    <p class="modal-sub">Default: admin / admin123</p>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="login-user" class="form-input" value="admin" placeholder="username"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" class="form-input" value="admin123" placeholder="password"/>
+    </div>
+    <div class="login-error hidden" id="login-error">Invalid credentials</div>
+    <button class="btn-primary full-width" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- Job Requirements Modal -->
+<div class="modal-overlay hidden" id="job-modal">
+  <div class="modal-box animate-in" style="--delay:0.05s">
+    <h2>Job Requirements</h2>
+    <p class="modal-sub">Set keywords to score candidates automatically</p>
+    <div class="form-group">
+      <label>Job Title</label>
+      <input type="text" id="job-title" class="form-input" placeholder="e.g. Full Stack Developer"/>
+    </div>
+    <div class="form-group">
+      <label>Required Skills (comma-separated)</label>
+      <textarea id="job-keywords" class="form-input" rows="3" placeholder="python, react, sql, javascript, docker"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeJobModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveJobRequirements()">Save & Re-Score All</button>
+    </div>
+  </div>
+</div>
+
+<!-- Candidate Detail Modal -->
+<div class="modal-overlay hidden" id="detail-modal">
+  <div class="modal-box modal-wide animate-in" style="--delay:0.05s">
+    <div class="detail-header">
+      <div class="detail-avatar" id="det-avatar"></div>
+      <div>
+        <h2 id="det-name"></h2>
+        <p id="det-role"></p>
+      </div>
+      <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-item"><span class="di-label">Email</span><span id="det-email"></span></div>
+      <div class="detail-item"><span class="di-label">Phone</span><span id="det-phone"></span></div>
+      <div class="detail-item"><span class="di-label">Uploaded</span><span id="det-date"></span></div>
+      <div class="detail-item"><span class="di-label">Score</span><span id="det-score"></span></div>
+    </div>
+    <div class="form-group">
+      <label class="di-label">Skills Detected</label>
+      <div class="skills-list" id="det-skills"></div>
+    </div>
+    <div class="form-group">
+      <label class="di-label">Admin Notes</label>
+      <textarea id="det-notes" class="form-input" rows="2" placeholder="Add notes..."></textarea>
+    </div>
+    <div class="detail-actions">
+      <button class="btn-shortlist" onclick="setStatus('Shortlisted')">✓ Shortlist</button>
+      <button class="btn-reject" onclick="setStatus('Rejected')">✗ Reject</button>
+      <button class="btn-pending" onclick="setStatus('Pending')">⏳ Pending</button>
+      <button class="btn-download" id="det-download-btn">⬇ Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main Admin Layout -->
+<div class="admin-layout hidden" id="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">ResumePro</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sn-link active" onclick="showSection('dashboard')">
+        <span class="sn-icon">◈</span> Dashboard
+      </a>
+      <a href="#" class="sn-link" onclick="showSection('candidates')">
+        <span class="sn-icon">◉</span> Candidates
+      </a>
+      <a href="#" class="sn-link" onclick="openJobModal()">
+        <span class="sn-icon">◎</span> Job Settings
+      </a>
+      <a href="/" class="sn-link">
+        <span class="sn-icon">⌂</span> Home
+      </a>
+    </nav>
+    <button class="sn-logout" onclick="doLogout()">Sign Out</button>
+  </aside>
+
+  <!-- Content -->
+  <div class="admin-content">
+
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <h1 id="section-title">Dashboard</h1>
+      <div class="topbar-actions">
+        <button class="btn-outline-sm" onclick="loadData()">↻ Refresh</button>
+        <a href="/upload-page" class="btn-primary-sm">+ Upload Resume</a>
+      </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section id="section-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card sc-total">
+          <div class="sc-num" id="stat-total">0</div>
+          <div class="sc-label">Total Resumes</div>
+        </div>
+        <div class="stat-card sc-short">
+          <div class="sc-num" id="stat-short">0</div>
+          <div class="sc-label">Shortlisted</div>
+        </div>
+        <div class="stat-card sc-rej">
+          <div class="sc-num" id="stat-rej">0</div>
+          <div class="sc-label">Rejected</div>
+        </div>
+        <div class="stat-card sc-pend">
+          <div class="sc-num" id="stat-pend">0</div>
+          <div class="sc-label">Pending</div>
+        </div>
+        <div class="stat-card sc-avg">
+          <div class="sc-num" id="stat-avg">0%</div>
+          <div class="sc-label">Avg. Score</div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3>Status Breakdown</h3>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" class="donut-svg" id="donut-svg">
+              <circle cx="60" cy="60" r="45" fill="none" stroke="#1a1a2e" stroke-width="20"/>
+              <circle class="donut-short" cx="60" cy="60" r="45" fill="none" stroke="#4ade80" stroke-width="20" stroke-dasharray="0 283" stroke-dashoffset="70.75" transform="rotate(-90 60 60)"/>
+              <circle class="donut-rej" cx="60" cy="60" r="45" fill="none" stroke="#f87171" stroke-width="20" stroke-dasharray="0 283" transform="rotate(-90 60 60)"/>
+              <circle class="donut-pend" cx="60" cy="60" r="45" fill="none" stroke="#fbbf24" stroke-width="20" stroke-dasharray="0 283" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="donut-legend">
+              <div class="dl-item"><span class="dl-dot" style="background:#4ade80"></span>Shortlisted</div>
+              <div class="dl-item"><span class="dl-dot" style="background:#f87171"></span>Rejected</div>
+              <div class="dl-item"><span class="dl-dot" style="background:#fbbf24"></span>Pending</div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3>Recent Activity</h3>
+          <div id="recent-list" class="recent-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Candidates Section -->
+    <section id="section-candidates" class="hidden">
+      <div class="table-controls">
+        <input type="text" id="search-inp" class="search-input" placeholder="Search name, email, skill..." oninput="filterCandidates()"/>
+        <div class="filter-btns">
+          <button class="filter-btn active" onclick="filterByStatus('', this)">All</button>
+          <button class="filter-btn" onclick="filterByStatus('Shortlisted', this)">Shortlisted</button>
+          <button class="filter-btn" onclick="filterByStatus('Rejected', this)">Rejected</button>
+          <button class="filter-btn" onclick="filterByStatus('Pending', this)">Pending</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="candidates-table">
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Skills</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="candidates-tbody">
+            <tr><td colspan="6" class="table-empty">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="/static/js/admin.js"></script>
+</body>
+</html>
